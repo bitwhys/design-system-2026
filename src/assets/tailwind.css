@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Base Variables & Scales */
+:root {
+  --theme-scale: 1;
+  --theme-radius: 0.5rem;
+
+  /* Aliasing the Neutral Scale (e.g., Slate) */
+  --bg-canvas: var(--bw-gray-1);
+  --layer-01: var(--bw-gray-3);
+  --layer-02: var(--bw-gray-4);
+  --layer-03: var(--bw-gray-5);
+
+  --brd-subtle: var(--bw-gray-6);
+  --brd-strong: var(--bw-gray-7);
+
+  --cnt-primary: var(--bw-gray-12);
+  --cnt-secondary: var(--bw-gray-11);
+  --cnt-disabled: var(--bw-gray-8);
+
+  /* Aliasing the Primary Brand Scale (e.g., Blue) */
+  --action-solid: var(--bw-primary-9);
+  --action-solid-hover: var(--bw-primary-10);
+  --action-subtle: var(--bw-primary-3);
+  --action-selected: var(--bw-primary-5);
+
+  --brd-interactive: var(--bw-primary-8);
+  --brd-focus: var(--bw-primary-8);
+
+  --cnt-accent: var(--bw-primary-11);
+  --cnt-inverse: var(--white-a12);
+  --layer-accent: var(--bw-primary-3);
+
+  /* Aliasing Status & Tremor Chart Scales */
+  --status-success: var(--bw-success-9);
+  --status-danger: var(--bw-danger-9);
+  --status-warning: var(--bw-warning-9);
+
+  --chart-1: var(--blue-9);
+  --chart-2: var(--teal-9);
+  --chart-3: var(--pink-9);
+  --chart-4: var(--amber-9);
+  --chart-5: var(--violet-9);
+}
+
+/* * Dark Mode Mapping (Optional: Handled automatically if using Radix dark scales,
+ * but explicit mapping is safer for custom overrides)
+ */
+.dark {
+  --cnt-inverse: var(--bw-gray-12);
+}
+
+/* * 2. Tailwind v4 Theme Integration
+ * Exposes the exact utility classes your refactored components will use
+ */
+@theme {
+  /* Surface Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-layer-01: var(--layer-01);
+  --color-layer-02: var(--layer-02);
+  --color-layer-03: var(--layer-03);
+  --color-layer-accent: var(--layer-accent);
+
+  /* Action Colors */
+  --color-action-solid: var(--action-solid);
+  --color-action-solid-hover: var(--action-solid-hover);
+  --color-action-subtle: var(--action-subtle);
+  --color-action-selected: var(--action-selected);
+
+  /* Boundary Colors */
+  --color-brd-subtle: var(--brd-subtle);
+  --color-brd-strong: var(--brd-strong);
+  --color-brd-interactive: var(--brd-interactive);
+  --color-brd-focus: var(--brd-focus);
+
+  /* Content Colors */
+  --color-cnt-primary: var(--cnt-primary);
+  --color-cnt-secondary: var(--cnt-secondary);
+  --color-cnt-accent: var(--cnt-accent);
+  --color-cnt-inverse: var(--cnt-inverse);
+  --color-cnt-disabled: var(--cnt-disabled);
+
+  /* Status & Chart Colors */
+  --color-status-success: var(--status-success);
+  --color-status-danger: var(--status-danger);
+  --color-status-warning: var(--status-warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sandboxed Proportional Scaling */
+  --spacing: calc(0.25rem * var(--theme-scale));
+
+  --text-xs: calc(0.75rem * var(--theme-scale));
+  --text-sm: calc(0.875rem * var(--theme-scale));
+  --text-base: calc(1rem * var(--theme-scale));
+  --text-lg: calc(1.125rem * var(--theme-scale));
+  --text-xl: calc(1.25rem * var(--theme-scale));
+  --text-2xl: calc(1.5rem * var(--theme-scale));
+
+  --radius-sm: calc((var(--theme-radius) - 2px) * var(--theme-scale));
+  --radius-md: calc(var(--theme-radius) * var(--theme-scale));
+  --radius-lg: calc((var(--theme-radius) + 2px) * var(--theme-scale));
+  --radius-xl: calc((var(--theme-radius) + 4px) * var(--theme-scale));
+}

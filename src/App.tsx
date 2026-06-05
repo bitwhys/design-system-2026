@@ -1,121 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { ContentPlaceholder } from "@/components/content-placeholder"
+import { ExplorerShell } from "@/components/layout/explorer-shell"
+import { PreviewPanel } from "@/components/layout/preview-panel"
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <ExplorerShell>
+      <div className="flex h-12 shrink-0 items-center border-b border-gray-200 px-6">
+        <h1 className="text-sm font-medium text-gray-900">Layouts</h1>
+      </div>
+      <div className="flex-1 overflow-y-auto">
+        <div className="space-y-6 p-6">
+          <PreviewPanel title="Single Column">
+            <ContentPlaceholder className="h-48" />
+          </PreviewPanel>
 
-      <div className="ticks"></div>
+          <PreviewPanel title="Two Column">
+            <div className="grid h-48 grid-cols-2 gap-4">
+              <ContentPlaceholder />
+              <ContentPlaceholder />
+            </div>
+          </PreviewPanel>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <PreviewPanel title="Sidebar Layout">
+            <div className="flex h-48 gap-4">
+              <ContentPlaceholder className="w-44 shrink-0" />
+              <ContentPlaceholder className="flex-1" />
+            </div>
+          </PreviewPanel>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          <PreviewPanel title="Card Grid">
+            <div className="grid grid-cols-3 gap-4">
+              <ContentPlaceholder className="h-32" />
+              <ContentPlaceholder className="h-32" />
+              <ContentPlaceholder className="h-32" />
+              <ContentPlaceholder className="h-32" />
+              <ContentPlaceholder className="h-32" />
+              <ContentPlaceholder className="h-32" />
+            </div>
+          </PreviewPanel>
+        </div>
+      </div>
+    </ExplorerShell>
   )
 }
 
