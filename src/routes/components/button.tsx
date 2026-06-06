@@ -139,6 +139,7 @@ function VariantsExample() {
         <Row>
           <Button variant="default">Default</Button>
           <Button variant="outline">Outline</Button>
+          <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive">Destructive</Button>
           <Button variant="link">Link</Button>
@@ -253,6 +254,9 @@ function WithIconsExample() {
           <Button size="icon" variant="outline" aria-label="Edit">
             <EditIcon />
           </Button>
+          <Button size="icon" variant="secondary" aria-label="Share">
+            <ShareIcon />
+          </Button>
           <Button size="icon" variant="ghost" aria-label="Search">
             <SearchIcon />
           </Button>
@@ -272,6 +276,7 @@ function StatesExample() {
         <Row>
           <Button disabled>Default</Button>
           <Button variant="outline" disabled>Outline</Button>
+          <Button variant="secondary" disabled>Secondary</Button>
           <Button variant="ghost" disabled>Ghost</Button>
           <Button variant="destructive" disabled>Destructive</Button>
           <Button variant="link" disabled>Link</Button>

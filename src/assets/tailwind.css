@@ -39,10 +39,15 @@
   --cnt-inverse: var(--white-a12);
   --layer-accent: var(--primary-3);
 
+  /* Secondary action surface — neutral filled, distinct from ghost */
+  --secondary: var(--gray-4);
+  --secondary-foreground: var(--gray-12);
+  --secondary-hover: var(--gray-5);
+
   /* Aliasing Status & Tremor Chart Scales */
-  --status-success: var(--supporting-9);
-  --status-danger: var(--danger-9);
-  --status-warning: var(--warning-9);
+  --status-success: var(--green-9);
+  --status-danger: var(--red-9);
+  --status-warning: var(--yellow-9);
 
   --chart-1: var(--blue-9);
   --chart-2: var(--teal-9);
