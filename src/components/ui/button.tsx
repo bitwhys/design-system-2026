@@ -13,13 +13,13 @@ const buttonVariants = tv({
     variant: {
       default: "bg-action-solid text-cnt-on-action hover:bg-action-solid-hover",
       outline:
-        "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        "border-brd-strong bg-surface hover:bg-layer-02 hover:text-cnt-primnary aria-expanded:bg-muted aria-expanded:text-cnt-primary dark:border-brd-strong dark:bg-layer-01 dark:hover:bg-layer-03",
       secondary:
-        "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        "bg-accent-9 text-(--accent-contrast) hover:bg-accent-10 aria-expanded:bg-accent-9 aria-expanded:text-accent-contast",
       ghost:
-        "hover:bg-layer-02 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        "hover:bg-layer-02 hover:text-cnt-primary aria-expanded:bg-layer-02 aria-expanded:text-cnt-primary",
       destructive:
-        "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+        "bg-(--red-9) text-(--red-contrast) hover:bg-(--red-10) focus-visible:border-(--red-8) focus-visible:ring-(--red-4)",
       link: "text-primary underline-offset-4 hover:underline",
     },
     size: {

@@ -13,9 +13,9 @@ function Card({
       data-size={size}
       className={cx(
         "group/card flex flex-col gap-(--card-spacing)",
-        "overflow-hidden rounded-xl bg-surface dark:bg-layer-01",
+        "overflow-hidden rounded-lg bg-surface dark:bg-layer-01",
         "py-(--card-spacing) text-sm text-card-foreground",
-        "ring-1 ring-brd-subtle [--card-spacing:--spacing(4)]",
+        "ring-1 ring-brd-subtle dark:ring-brd-strong [--card-spacing:--spacing(4)]",
         "has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0",
         "data-[size=sm]:[--card-spacing:--spacing(3)]",
         "data-[size=sm]:has-data-[slot=card-footer]:pb-0",
@@ -93,7 +93,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cx(
-        "flex items-center rounded-b-xl border-t border-brd-strong bg-layer-01 p-(--card-spacing)",
+        "flex items-center rounded-b-lg border-t border-brd-strong dark:border-white-a4 bg-layer-01 dark:bg-layer-03 p-(--card-spacing)",
         className,
       )}
       {...props}
