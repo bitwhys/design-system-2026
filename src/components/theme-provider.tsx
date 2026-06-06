@@ -12,8 +12,8 @@ import { cx } from "@/lib/utils"
 export type ColorMode = "light" | "dark"
 export type ModePreference = ColorMode | "system"
 
-// Gray role only accepts the hued-neutral family scales
-export type GrayScale = "mauve" | "olive" | "sage" | "sand" | "slate"
+// Gray role — pure gray plus the hued-neutral family scales
+export type GrayScale = "gray" | "mauve" | "olive" | "sage" | "sand" | "slate"
 
 // All Radix color scales available to chromatic roles
 export type ChromaticScale =
@@ -75,12 +75,16 @@ function readStorage(key: string): string | null {
 function writeStorage(key: string, value: string): void {
   try {
     localStorage.setItem(key, value)
-  } catch {}
+  } catch {
+    /* empty */
+  }
 }
 
 function resolveSystemMode(): ColorMode {
   try {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light"
   } catch {
     return "light"
   }
@@ -132,7 +136,8 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   const [preference, setPreferenceState] = useState<ModePreference>(() => {
     const stored = readStorage(storageKey)
-    if (stored === "light" || stored === "dark" || stored === "system") return stored
+    if (stored === "light" || stored === "dark" || stored === "system")
+      return stored
     return defaultPreference
   })
 
@@ -186,7 +191,17 @@ export function ThemeProvider({
       root.removeAttribute("data-panel-background")
       root.classList.remove("dark", "light")
     }
-  }, [targetRoot, mode, gray, primary, accent, supporting, radius, scaling, panelBackground])
+  }, [
+    targetRoot,
+    mode,
+    gray,
+    primary,
+    accent,
+    supporting,
+    radius,
+    scaling,
+    panelBackground,
+  ])
 
   return (
     <ThemeContext.Provider value={{ mode, preference, setPreference }}>
