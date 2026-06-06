@@ -18,16 +18,16 @@ const Checkbox = React.forwardRef<
         // text color
         "text-white dark:text-gray-50",
         // background color
-        "bg-white dark:bg-canvas",
+        "bg-white dark:bg-black-a9",
         // ring color
         "ring-brd-strong",
         // disabled
-        "data-disabled:bg-gray-100 data-disabled:text-gray-400 data-disabled:ring-gray-300",
-        "dark:data-disabled:bg-gray-800 dark:data-disabled:text-gray-500 dark:data-disabled:ring-gray-700",
+        "data-disabled:bg-layer-02 data-disabled:text-cnt-disabled data-disabled:ring-brd-subtle",
+        // "dark:data-disabled:bg-gray-800 dark:data-disabled:text-gray-500 dark:data-disabled:ring-gray-700",
         // checked and enabled
         "enabled:data-[state=checked]:bg-primary-9 enabled:data-[state=checked]:ring-0 enabled:data-[state=checked]:ring-transparent",
         // indeterminate
-        "enabled:data-[state=indeterminate]:bg-primary-9 enabled:data-[state=indeterminate]:ring-0 enabled:data-[state=indeterminate]:ring-transparent",
+        "enabled:data-[state=indeterminate]:bg-primary-5 enabled:data-[state=indeterminate]:ring-0 enabled:data-[state=indeterminate]:ring-transparent",
         // focus
         focusRing,
         className,

@@ -17,9 +17,8 @@
 
 /* Base Variables & Scales */
 :root {
-
   /* Aliasing the Neutral Scale (e.g., Slate) */
-  --bg-canvas: var(--gray-3);
+  --bg-canvas: var(--gray-2);
   --layer-01: var(--gray-3);
   --layer-02: var(--gray-4);
   --layer-03: var(--gray-5);
