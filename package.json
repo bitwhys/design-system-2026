@@ -31,6 +31,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@react-aria/datepicker": "^3.17.1",
     "@react-stately/datepicker": "^3.17.1",
+    "@remixicon/react": "^4.9.0",
     "@tanstack/react-router": "^1.170.11",
     "clsx": "^2.1.1",
     "date-fns": "3.6.0",

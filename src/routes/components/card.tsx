@@ -4,6 +4,9 @@ import { PreviewPanel } from "@/components/layout/preview-panel"
 import { CardHeader, CardFooter, CardContent, Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button.tsx"
 import { cx } from "@/lib/utils"
+import { Label } from "@/components/ui/label.tsx"
+import { Input } from "@/components/ui/input.tsx"
+import { Checkbox } from "@/components/ui/checkbox.tsx"
 
 export const Route = createFileRoute("/components/card")({
   component: CardPage,
@@ -279,20 +282,20 @@ function HorizontalCard() {
 
 // ── Auth card primitives ──────────────────────────────────────────────────────
 
-function Input({ className, ...props }: ComponentProps<"input">) {
-  return (
-    <input
-      className={cx(
-        "w-full rounded-lg border border-brd-subtle bg-transparent px-3.5 py-2.5",
-        "text-sm text-cnt-primary placeholder:text-cnt-disabled",
-        "outline-none transition-colors",
-        "focus:border-primary-8 focus:ring-2 focus:ring-primary-a4",
-        className,
-      )}
-      {...props}
-    />
-  )
-}
+// function Input({ className, ...props }: ComponentProps<"input">) {
+//   return (
+//     <input
+//       className={cx(
+//         "w-full rounded-lg border border-brd-subtle bg-transparent px-3.5 py-2.5",
+//         "text-sm text-cnt-primary placeholder:text-cnt-disabled",
+//         "outline-none transition-colors",
+//         "focus:border-primary-8 focus:ring-2 focus:ring-primary-a4",
+//         className,
+//       )}
+//       {...props}
+//     />
+//   )
+// }
 
 function PersonIcon() {
   return (
@@ -568,8 +571,6 @@ function AccountsCard() {
 }
 
 function LoginCard() {
-  const [showPassword, setShowPassword] = useState(false)
-
   return (
     <Card className="w-full max-w-sm">
       <CardContent className="space-y-4">
@@ -581,39 +582,22 @@ function LoginCard() {
 
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-cnt-primary">
-              Email
-            </label>
+            <Label>Email</Label>
             <Input type="email" placeholder="Your email" />
           </div>
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-cnt-primary">
-              Password
-            </label>
-            <div className="relative">
-              <Input
-                type={showPassword ? "text" : "password"}
-                placeholder="Your password"
-                className="pr-10"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-cnt-tertiary hover:text-cnt-primary"
-              >
-                <EyeIcon open={showPassword} />
-              </button>
-            </div>
+            <Label>Password</Label>
+            <Input
+              type="password"
+              placeholder="Your password"
+              className="w-full"
+            />
           </div>
           <div className="flex items-center justify-between">
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-cnt-secondary">
-              <input
-                type="checkbox"
-                className="h-4 w-4 rounded border-brd-subtle"
-                style={{ accentColor: "var(--primary-9)" }}
-              />
+            <Label className="flex cursor-pointer items-center gap-2 text-sm text-cnt-secondary">
+              <Checkbox />
               Remember me
-            </label>
+            </Label>
             <button
               type="button"
               className="text-sm font-medium"
@@ -675,7 +659,7 @@ function SignUpCard() {
               {[0, 1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-1 flex-1 rounded-full bg-brd-subtle"
+                  className="h-1 flex-1 rounded-full bg-brd-strong"
                 />
               ))}
             </div>
@@ -691,14 +675,10 @@ function SignUpCard() {
             </p>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-cnt-secondary">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-brd-subtle"
-              style={{ accentColor: "var(--primary-9)" }}
-            />
+          <Label className="flex cursor-pointer items-center gap-2 text-sm text-cnt-secondary">
+            <Checkbox />
             Subscribe to newsletter
-          </label>
+          </Label>
         </div>
 
         <Button className="h-11 w-full rounded-full">Become a member</Button>
