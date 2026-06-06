@@ -1,45 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { PreviewPanel } from "@/components/layout/preview-panel"
+import { CardHeader, CardFooter, CardContent, Card } from "@/components/ui/card"
 
 export const Route = createFileRoute("/components/card")({
   component: CardPage,
 })
 
 // ── Primitives ──────────────────────────────────────────────────────────────
-
-function Card({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <div
-      className={`rounded-lg border border-brd-strong bg-surface dark:bg-layer-01 ${className}`}
-    >
-      {children}
-    </div>
-  )
-}
-
-function CardHeader({ children }: { children: React.ReactNode }) {
-  return <div className="border-b border-brd-subtle px-4 py-3">{children}</div>
-}
-
-function CardBody({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode
-  className?: string
-}) {
-  return <div className={`px-4 py-3 ${className}`}>{children}</div>
-}
-
-function CardFooter({ children }: { children: React.ReactNode }) {
-  return <div className="border-t border-brd-subtle px-4 py-3">{children}</div>
-}
 
 function Avatar({
   initials,
@@ -92,19 +59,19 @@ function Badge({
 
 function BasicCard() {
   return (
-    <Card className="max-w-sm">
+    <Card className="max-w-sm" data-size="sm">
       <CardHeader>
         <h3 className="text-sm font-semibold text-cnt-primary">Card Title</h3>
         <p className="mt-0.5 text-xs text-cnt-tertiary">
           Supporting description text
         </p>
       </CardHeader>
-      <CardBody>
+      <CardContent>
         <p className="text-sm text-cnt-secondary leading-relaxed">
           Card body content goes here. This area can hold any combination of
           text, media, or interactive elements.
         </p>
-      </CardBody>
+      </CardContent>
       <CardFooter>
         <div className="flex gap-2">
           <button
@@ -133,7 +100,7 @@ function StatCards() {
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {stats.map((s) => (
         <Card key={s.label}>
-          <CardBody>
+          <CardContent>
             <p className="text-xs text-gray-10">{s.label}</p>
             <p className="mt-1 text-xl font-semibold tracking-tight text-gray-12">
               {s.value}
@@ -144,7 +111,7 @@ function StatCards() {
             >
               {s.delta} vs last month
             </p>
-          </CardBody>
+          </CardContent>
         </Card>
       ))}
     </div>
@@ -175,8 +142,8 @@ function ProfileCards() {
   return (
     <div className="flex flex-wrap gap-3">
       {people.map((p) => (
-        <Card key={p.name} className="w-56">
-          <CardBody className="flex items-center gap-3">
+        <Card key={p.name} className="w-56" data-size="sm">
+          <CardContent className="flex items-center gap-3">
             <Avatar initials={p.initials} size="lg" />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-gray-12">
@@ -195,7 +162,7 @@ function ProfileCards() {
                 {p.status}
               </Badge>
             </div>
-          </CardBody>
+          </CardContent>
         </Card>
       ))}
     </div>
@@ -254,23 +221,17 @@ function ListCard() {
 
 function MediaCard() {
   return (
-    <Card className="max-w-xs overflow-hidden">
-      <div
-        className="flex h-36 items-center justify-center"
-        style={{ backgroundColor: "var(--color-primary-a3)" }}
-      >
-        <div
-          className="h-10 w-10 rounded-lg"
-          style={{ backgroundColor: "var(--color-primary-9)" }}
-        />
+    <Card className="max-w-xs overflow-hidden pt-0">
+      <div className="flex h-36 items-center justify-center bg-primary-a3">
+        <div className="h-10 w-10 rounded-lg bg-primary-9" />
       </div>
-      <CardBody>
+      <CardContent className="">
         <p className="text-sm font-semibold text-gray-12">Feature Highlight</p>
         <p className="mt-1 text-xs leading-relaxed text-gray-10">
           A card pattern with a visual media area, suitable for feature
           announcements or product showcases.
         </p>
-      </CardBody>
+      </CardContent>
       <CardFooter>
         <div className="flex items-center justify-between">
           <span className="text-xs text-gray-9">Design System</span>

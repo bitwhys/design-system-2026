@@ -16,10 +16,10 @@ export const Route = createRootRoute({
   component: () => (
     <ThemeProvider
       targetRoot
-      gray="gray"
-      primary="indigo"
-      accent="violet"
-      supporting="teal"
+      gray="slate"
+      primary="cyan"
+      accent="orange"
+      supporting="purple"
       radius="large"
       scaling="100%"
     >
