@@ -57,7 +57,6 @@ export function ExplorerShell({ children, className, headerRight }: ExplorerShel
       <aside className="flex w-56 shrink-0 flex-col border-r border-gray-6">
         <div className="flex h-12 items-center border-b border-gray-6 px-4">
           <span className="text-sm font-semibold tracking-tight">Design System</span>
-          {headerRight && <div className="ml-auto">{headerRight}</div>}
         </div>
         <nav className="flex-1 overflow-y-auto p-3">
           {nav.map(({ section, items }) => (
@@ -92,6 +91,11 @@ export function ExplorerShell({ children, className, headerRight }: ExplorerShel
             </div>
           ))}
         </nav>
+        {headerRight && (
+          <div className="border-t border-gray-6 p-3">
+            {headerRight}
+          </div>
+        )}
       </aside>
 
       <div className="flex flex-1 flex-col overflow-hidden">{children}</div>
