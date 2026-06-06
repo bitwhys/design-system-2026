@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsIndexRouteImport } from './routes/colors/index'
 import { Route as ComponentsCardRouteImport } from './routes/components/card'
+import { Route as ComponentsButtonRouteImport } from './routes/components/button'
 import { Route as ColorsGrayRouteImport } from './routes/colors/gray'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const ComponentsCardRoute = ComponentsCardRouteImport.update({
   path: '/components/card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
+  id: '/components/button',
+  path: '/components/button',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ColorsGrayRoute = ColorsGrayRouteImport.update({
   id: '/colors/gray',
   path: '/colors/gray',
@@ -38,12 +44,14 @@ const ColorsGrayRoute = ColorsGrayRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/colors': typeof ColorsIndexRoute
 }
@@ -51,20 +59,38 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/colors/gray' | '/components/card' | '/colors/'
+  fullPaths:
+    | '/'
+    | '/colors/gray'
+    | '/components/button'
+    | '/components/card'
+    | '/colors/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/colors/gray' | '/components/card' | '/colors'
-  id: '__root__' | '/' | '/colors/gray' | '/components/card' | '/colors/'
+  to:
+    | '/'
+    | '/colors/gray'
+    | '/components/button'
+    | '/components/card'
+    | '/colors'
+  id:
+    | '__root__'
+    | '/'
+    | '/colors/gray'
+    | '/components/button'
+    | '/components/card'
+    | '/colors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorsGrayRoute: typeof ColorsGrayRoute
+  ComponentsButtonRoute: typeof ComponentsButtonRoute
   ComponentsCardRoute: typeof ComponentsCardRoute
   ColorsIndexRoute: typeof ColorsIndexRoute
 }
@@ -92,6 +118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/components/button': {
+      id: '/components/button'
+      path: '/components/button'
+      fullPath: '/components/button'
+      preLoaderRoute: typeof ComponentsButtonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/colors/gray': {
       id: '/colors/gray'
       path: '/colors/gray'
@@ -105,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorsGrayRoute: ColorsGrayRoute,
+  ComponentsButtonRoute: ComponentsButtonRoute,
   ComponentsCardRoute: ComponentsCardRoute,
   ColorsIndexRoute: ColorsIndexRoute,
 }

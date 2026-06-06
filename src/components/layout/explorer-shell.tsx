@@ -26,7 +26,7 @@ const nav: NavSection[] = [
   {
     section: "Components",
     items: [
-      { label: "Button" },
+      { label: "Button", to: "/components/button" },
       { label: "Input" },
       { label: "Select" },
       { label: "Badge" },
