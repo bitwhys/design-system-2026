@@ -9,15 +9,26 @@ interface PreviewPanelProps {
   className?: string
 }
 
-export function PreviewPanel({ title, children, className }: PreviewPanelProps) {
+export function PreviewPanel({
+  title,
+  children,
+  className,
+}: PreviewPanelProps) {
   const [theme, setTheme] = useState("Default")
   const [dark, setDark] = useState(false)
 
   return (
-    <div className={cx("overflow-hidden rounded-lg border border-gray-6", className)}>
+    <div
+      className={cx(
+        "overflow-hidden rounded-lg border border-gray-6",
+        className,
+      )}
+    >
       <div className="flex h-11 items-center gap-3 border-b border-gray-6 bg-gray-2 px-4">
         {title && (
-          <span className="mr-auto text-sm font-medium text-gray-11">{title}</span>
+          <span className="mr-auto text-sm font-medium text-gray-11">
+            {title}
+          </span>
         )}
         <select
           value={theme}

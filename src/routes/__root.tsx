@@ -8,7 +8,7 @@ const RouterDevtools = import.meta.env.DEV
   ? lazy(() =>
       import("@tanstack/router-devtools").then((m) => ({
         default: m.TanStackRouterDevtools,
-      }))
+      })),
     )
   : () => null
 
@@ -16,10 +16,11 @@ export const Route = createRootRoute({
   component: () => (
     <ThemeProvider
       targetRoot
+      gray="gray"
       primary="indigo"
       accent="violet"
       supporting="teal"
-      radius="medium"
+      radius="large"
       scaling="100%"
     >
       <ExplorerShell headerRight={<ModeToggle />}>

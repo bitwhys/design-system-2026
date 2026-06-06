@@ -30,7 +30,7 @@ const nav: NavSection[] = [
       { label: "Input" },
       { label: "Select" },
       { label: "Badge" },
-      { label: "Card" },
+      { label: "Card", to: "/components/card" },
       { label: "Dialog" },
     ],
   },

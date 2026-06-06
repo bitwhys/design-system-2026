@@ -12,7 +12,7 @@
   --theme-radius: 0.5rem;
 
   /* Aliasing the Neutral Scale (e.g., Slate) */
-  --bg-canvas: var(--gray-1);
+  --bg-canvas: var(--gray-3);
   --layer-01: var(--gray-3);
   --layer-02: var(--gray-4);
   --layer-03: var(--gray-5);
@@ -22,6 +22,7 @@
 
   --cnt-primary: var(--gray-12);
   --cnt-secondary: var(--gray-11);
+  --cnt-tertiary: var(--gray-10);
   --cnt-disabled: var(--gray-8);
 
   /* Aliasing the Primary Brand Scale (e.g., Blue) */
@@ -53,6 +54,7 @@
  * but explicit mapping is safer for custom overrides)
  */
 .dark {
+  --bg-canvas: var(--gray-1);
   --cnt-inverse: var(--gray-12);
 }
 
@@ -82,6 +84,7 @@
   /* Content Colors */
   --color-cnt-primary: var(--cnt-primary);
   --color-cnt-secondary: var(--cnt-secondary);
+  --color-cnt-tertiary: var(--cnt-tertiary);
   --color-cnt-accent: var(--cnt-accent);
   --color-cnt-inverse: var(--cnt-inverse);
   --color-cnt-disabled: var(--cnt-disabled);

@@ -6,10 +6,18 @@ export const Route = createFileRoute("/colors/gray")({
   component: GrayColorsPage,
 })
 
-const GRAY_SCALES: GrayScale[] = ["gray", "mauve", "olive", "sage", "sand", "slate"]
+const GRAY_SCALES: GrayScale[] = [
+  "gray",
+  "mauve",
+  "olive",
+  "sage",
+  "sand",
+  "slate",
+]
 
 const STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 
+// eslint-disable-next-line react-refresh/only-export-components
 function GrayScalePreview({ scale }: { scale: GrayScale }) {
   return (
     <div className="space-y-4">
@@ -32,7 +40,10 @@ function GrayScalePreview({ scale }: { scale: GrayScale }) {
         <div className="flex gap-2 pt-1">
           <button
             className="rounded px-3 py-1.5 text-xs font-medium"
-            style={{ backgroundColor: "var(--gray-9)", color: "var(--gray-contrast)" }}
+            style={{
+              backgroundColor: "var(--gray-9)",
+              color: "var(--gray-contrast)",
+            }}
           >
             Solid
           </button>
@@ -48,6 +59,7 @@ function GrayScalePreview({ scale }: { scale: GrayScale }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 function GrayColorsPage() {
   return (
     <>
@@ -57,7 +69,11 @@ function GrayColorsPage() {
       <div className="flex-1 overflow-y-auto">
         <div className="space-y-6 p-6">
           {GRAY_SCALES.map((scale) => (
-            <ThemeProvider key={scale} gray={scale} storageKey={`ds:test-gray-${scale}`}>
+            <ThemeProvider
+              key={scale}
+              gray={scale}
+              storageKey={`ds:test-gray-${scale}`}
+            >
               <PreviewPanel title={`data-gray="${scale}"`}>
                 <GrayScalePreview scale={scale} />
               </PreviewPanel>

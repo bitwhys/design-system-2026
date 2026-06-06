@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsIndexRouteImport } from './routes/colors/index'
+import { Route as ComponentsCardRouteImport } from './routes/components/card'
 import { Route as ColorsGrayRouteImport } from './routes/colors/gray'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const ColorsIndexRoute = ColorsIndexRouteImport.update({
   path: '/colors/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComponentsCardRoute = ComponentsCardRouteImport.update({
+  id: '/components/card',
+  path: '/components/card',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ColorsGrayRoute = ColorsGrayRouteImport.update({
   id: '/colors/gray',
   path: '/colors/gray',
@@ -32,30 +38,34 @@ const ColorsGrayRoute = ColorsGrayRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/card': typeof ComponentsCardRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/card': typeof ComponentsCardRoute
   '/colors': typeof ColorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/card': typeof ComponentsCardRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/colors/gray' | '/colors/'
+  fullPaths: '/' | '/colors/gray' | '/components/card' | '/colors/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/colors/gray' | '/colors'
-  id: '__root__' | '/' | '/colors/gray' | '/colors/'
+  to: '/' | '/colors/gray' | '/components/card' | '/colors'
+  id: '__root__' | '/' | '/colors/gray' | '/components/card' | '/colors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorsGrayRoute: typeof ColorsGrayRoute
+  ComponentsCardRoute: typeof ComponentsCardRoute
   ColorsIndexRoute: typeof ColorsIndexRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColorsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/components/card': {
+      id: '/components/card'
+      path: '/components/card'
+      fullPath: '/components/card'
+      preLoaderRoute: typeof ComponentsCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/colors/gray': {
       id: '/colors/gray'
       path: '/colors/gray'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorsGrayRoute: ColorsGrayRoute,
+  ComponentsCardRoute: ComponentsCardRoute,
   ColorsIndexRoute: ColorsIndexRoute,
 }
 export const routeTree = rootRouteImport
