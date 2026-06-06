@@ -6,10 +6,17 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Fallbacks — only apply when ThemeProvider is absent (attributes not set) */
+:root:where(:not([data-scaling])) {
+  --scaling: 1;
+}
+:root:where(:not([data-radius])) {
+  --radius-factor: 1;
+  --radius-full: 0px;
+}
+
 /* Base Variables & Scales */
 :root {
-  --theme-scale: 1;
-  --theme-radius: 0.5rem;
 
   /* Aliasing the Neutral Scale (e.g., Slate) */
   --bg-canvas: var(--gray-3);
@@ -106,20 +113,20 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Sandboxed Proportional Scaling */
-  --spacing: calc(0.25rem * var(--theme-scale));
+  /* Text sizes — scale with --scaling from scaling.css */
+  --text-xs: calc(0.75rem * var(--scaling));
+  --text-sm: calc(0.875rem * var(--scaling));
+  --text-base: calc(1rem * var(--scaling));
+  --text-lg: calc(1.125rem * var(--scaling));
+  --text-xl: calc(1.25rem * var(--scaling));
+  --text-2xl: calc(1.5rem * var(--scaling));
 
-  --text-xs: calc(0.75rem * var(--theme-scale));
-  --text-sm: calc(0.875rem * var(--theme-scale));
-  --text-base: calc(1rem * var(--theme-scale));
-  --text-lg: calc(1.125rem * var(--theme-scale));
-  --text-xl: calc(1.25rem * var(--theme-scale));
-  --text-2xl: calc(1.5rem * var(--theme-scale));
-
-  --radius-sm: calc((var(--theme-radius) - 2px) * var(--theme-scale));
-  --radius-md: calc(var(--theme-radius) * var(--theme-scale));
-  --radius-lg: calc((var(--theme-radius) + 2px) * var(--theme-scale));
-  --radius-xl: calc((var(--theme-radius) + 4px) * var(--theme-scale));
+  /* Border radius — map to numbered tokens from radius.css */
+  --radius-sm: var(--radius-2);
+  --radius-md: var(--radius-3);
+  --radius-lg: var(--radius-4);
+  --radius-xl: var(--radius-5);
+  --radius-2xl: var(--radius-6);
 
   /* Semantic surface tokens */
   --color-background: var(--background);

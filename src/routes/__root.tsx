@@ -1,8 +1,9 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router"
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useState } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ExplorerShell } from "@/components/layout/explorer-shell"
 import { ModeToggle } from "@/components/mode-toggle"
+import { ThemeControls, DEFAULT_THEME_CONFIG, type ThemeConfig } from "@/components/theme-controls"
 
 const RouterDevtools = import.meta.env.DEV
   ? lazy(() =>
@@ -12,23 +13,34 @@ const RouterDevtools = import.meta.env.DEV
     )
   : () => null
 
-export const Route = createRootRoute({
-  component: () => (
+function Root() {
+  const [config, setConfig] = useState<ThemeConfig>(DEFAULT_THEME_CONFIG)
+
+  return (
     <ThemeProvider
       targetRoot
-      gray="slate"
-      primary="cyan"
-      accent="orange"
-      supporting="purple"
-      radius="medium"
-      scaling="100%"
+      gray={config.gray}
+      primary={config.primary}
+      accent={config.accent}
+      supporting={config.supporting}
+      radius={config.radius}
+      scaling={config.scaling}
     >
-      <ExplorerShell headerRight={<ModeToggle />}>
+      <ExplorerShell
+        headerRight={
+          <div className="space-y-3">
+            <ThemeControls config={config} onChange={setConfig} />
+            <ModeToggle />
+          </div>
+        }
+      >
         <Outlet />
       </ExplorerShell>
       <Suspense>
         <RouterDevtools />
       </Suspense>
     </ThemeProvider>
-  ),
-})
+  )
+}
+
+export const Route = createRootRoute({ component: Root })
