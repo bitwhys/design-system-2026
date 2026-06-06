@@ -4,7 +4,7 @@
 @import "./tokens/radius.css";
 @import "./tokens/scaling.css";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Base Variables & Scales */
 :root {
