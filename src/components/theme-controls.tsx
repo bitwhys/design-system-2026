@@ -17,33 +17,68 @@ export interface ThemeConfig {
 }
 
 export const DEFAULT_THEME_CONFIG: ThemeConfig = {
-  gray: "slate",
-  primary: "purple",
-  accent: "orange",
-  supporting: "purple",
+  gray: "sand",
+  primary: "amber",
+  accent: "cyan",
+  supporting: "indigo",
   radius: "medium",
   scaling: "100%",
 }
 
-const GRAY_SCALES: GrayScale[] = ["gray", "mauve", "olive", "sage", "sand", "slate"]
-
-const CHROMATIC_SCALES: ChromaticScale[] = [
-  "gray", "amber", "blue", "bronze", "brown", "crimson", "cyan", "gold",
-  "grass", "green", "indigo", "iris", "jade", "lime", "mint", "orange",
-  "pink", "plum", "purple", "red", "ruby", "sky", "teal", "tomato",
-  "violet", "yellow",
+const GRAY_SCALES: GrayScale[] = [
+  "gray",
+  "mauve",
+  "olive",
+  "sage",
+  "sand",
+  "slate",
 ]
 
-const RADIUS_OPTIONS: RadiusScale[] = ["none", "small", "medium", "large", "full"]
+const CHROMATIC_SCALES: ChromaticScale[] = [
+  "gray",
+  "amber",
+  "blue",
+  "bronze",
+  "brown",
+  "crimson",
+  "cyan",
+  "gold",
+  "grass",
+  "green",
+  "indigo",
+  "iris",
+  "jade",
+  "lime",
+  "mint",
+  "orange",
+  "pink",
+  "plum",
+  "purple",
+  "red",
+  "ruby",
+  "sky",
+  "teal",
+  "tomato",
+  "violet",
+  "yellow",
+]
+
+const RADIUS_OPTIONS: RadiusScale[] = [
+  "none",
+  "small",
+  "medium",
+  "large",
+  "full",
+]
 const SCALING_OPTIONS: ScalingValue[] = ["90%", "95%", "100%", "105%", "110%"]
 
 // Gray scale options need their own var names since --gray-* is aliased by the theme
 const GRAY_DISPLAY_VARS: Record<GrayScale, string> = {
-  gray:  "--gray-9",
+  gray: "--gray-9",
   mauve: "--mauve-9",
   olive: "--olive-9",
-  sage:  "--sage-9",
-  sand:  "--sand-9",
+  sage: "--sage-9",
+  sand: "--sand-9",
   slate: "--slate-9",
 }
 
@@ -62,7 +97,9 @@ function SwatchRow<T extends string>({
 }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[10px] font-medium uppercase tracking-widest text-gray-9">{label}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-gray-9">
+        {label}
+      </p>
       <div className="flex flex-wrap gap-1">
         {options.map((opt) => (
           <button
@@ -96,7 +133,9 @@ function PillRow<T extends string>({
 }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[10px] font-medium uppercase tracking-widest text-gray-9">{label}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-gray-9">
+        {label}
+      </p>
       <div className="flex flex-wrap gap-1">
         {options.map((opt) => (
           <button
