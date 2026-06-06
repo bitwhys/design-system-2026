@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { PreviewPanel } from "@/components/layout/preview-panel"
 import { CardHeader, CardFooter, CardContent, Card } from "@/components/ui/card"
+import { Button } from "@/components/ui/button.tsx"
 
 export const Route = createFileRoute("/components/card")({
   component: CardPage,
@@ -74,15 +75,8 @@ function BasicCard() {
       </CardContent>
       <CardFooter>
         <div className="flex gap-2">
-          <button
-            className="rounded px-3 py-1.5 text-xs font-medium text-gray-1"
-            style={{ backgroundColor: "var(--color-primary-9)" }}
-          >
-            Primary
-          </button>
-          <button className="rounded border border-gray-6 px-3 py-1.5 text-xs font-medium text-gray-11 hover:bg-gray-3">
-            Cancel
-          </button>
+          <Button>Primary</Button>
+          <Button variant="ghost">Cancel</Button>
         </div>
       </CardFooter>
     </Card>
@@ -204,11 +198,11 @@ function ListCard() {
           <Badge variant="neutral">{items.length}</Badge>
         </div>
       </CardHeader>
-      <div className="divide-y divide-gray-6">
+      <div className="divide-y divide-brd-subtle">
         {items.map((item) => (
           <div key={item.title} className="flex items-center gap-3 px-4 py-2.5">
             <div className="flex-1 min-w-0">
-              <p className="truncate text-sm text-gray-12">{item.title}</p>
+              <p className="truncate text-sm text-cnt-primary">{item.title}</p>
             </div>
             <Avatar initials={item.assignee} size="sm" />
             <Badge variant={item.status}>{item.priority}</Badge>
@@ -272,15 +266,8 @@ function HorizontalCard() {
             items, or search results.
           </p>
           <div className="mt-2 flex gap-2">
-            <button
-              className="rounded px-2.5 py-1 text-xs font-medium text-gray-1"
-              style={{ backgroundColor: "var(--primary-9)" }}
-            >
-              Action
-            </button>
-            <button className="rounded px-2.5 py-1 text-xs text-gray-10 hover:text-gray-12">
-              Dismiss
-            </button>
+            <Button>Action</Button>
+            <Button variant="ghost">Dismiss</Button>
           </div>
         </div>
       </div>

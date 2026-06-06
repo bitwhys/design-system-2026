@@ -20,7 +20,7 @@ export const Route = createRootRoute({
       primary="cyan"
       accent="orange"
       supporting="purple"
-      radius="large"
+      radius="medium"
       scaling="100%"
     >
       <ExplorerShell headerRight={<ModeToggle />}>
