@@ -186,6 +186,10 @@
   --color-gray-a10: var(--gray-a10);
   --color-gray-a11: var(--gray-a11);
   --color-gray-a12: var(--gray-a12);
+  --color-gray-contrast: var(--gray-contrast);
+  --color-gray-surface: var(--gray-surface);
+  --color-gray-indicator: var(--gray-indicator);
+  --color-gray-track: var(--gray-track);
 
   /* Primary scale */
   --color-primary-1: var(--primary-1);
@@ -238,4 +242,30 @@
   --color-accent-a10: var(--accent-a10);
   --color-accent-a11: var(--accent-a11);
   --color-accent-a12: var(--accent-a12);
+
+  /* Supporting scale */
+  --color-supporting-1: var(--supporting-1);
+  --color-supporting-2: var(--supporting-2);
+  --color-supporting-3: var(--supporting-3);
+  --color-supporting-4: var(--supporting-4);
+  --color-supporting-5: var(--supporting-5);
+  --color-supporting-6: var(--supporting-6);
+  --color-supporting-7: var(--supporting-7);
+  --color-supporting-8: var(--supporting-8);
+  --color-supporting-9: var(--supporting-9);
+  --color-supporting-10: var(--supporting-10);
+  --color-supporting-11: var(--supporting-11);
+  --color-supporting-12: var(--supporting-12);
+  --color-supporting-a1: var(--supporting-a1);
+  --color-supporting-a2: var(--supporting-a2);
+  --color-supporting-a3: var(--supporting-a3);
+  --color-supporting-a4: var(--supporting-a4);
+  --color-supporting-a5: var(--supporting-a5);
+  --color-supporting-a6: var(--supporting-a6);
+  --color-supporting-a7: var(--supporting-a7);
+  --color-supporting-a8: var(--supporting-a8);
+  --color-supporting-a9: var(--supporting-a9);
+  --color-supporting-a10: var(--supporting-a10);
+  --color-supporting-a11: var(--supporting-a11);
+  --color-supporting-a12: var(--supporting-a12);
 }

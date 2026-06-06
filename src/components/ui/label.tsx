@@ -14,6 +14,7 @@ const Label = React.forwardRef<
   LabelProps
 >(({ className, disabled, ...props }, forwardedRef) => (
   <LabelPrimitives.Root
+    data-slot="label"
     ref={forwardedRef}
     className={cx(
       // base
@@ -27,7 +28,6 @@ const Label = React.forwardRef<
       className,
     )}
     aria-disabled={disabled}
-    data-slot="label"
     {...props}
   />
 ))

@@ -20,20 +20,20 @@ export function PreviewPanel({
   return (
     <div
       className={cx(
-        "overflow-hidden rounded-lg border border-gray-6",
+        "overflow-hidden rounded-lg border border-brd-subtle",
         className,
       )}
     >
-      <div className="flex h-11 items-center gap-3 border-b border-gray-6 bg-gray-2 px-4">
+      <div className="flex h-11 items-center gap-3 border-b border-brd-subtle bg-layer-01 px-4">
         {title && (
-          <span className="mr-auto text-sm font-medium text-gray-11">
+          <span className="mr-auto text-sm font-medium text-cnt-secondary">
             {title}
           </span>
         )}
         <select
           value={theme}
           onChange={(e) => setTheme(e.target.value)}
-          className="rounded border border-gray-6 bg-gray-1 px-2 py-1 text-xs text-gray-11 focus:outline-none"
+          className="rounded border border-brd-subtle bg-gray-1 px-2 py-1 text-xs text-cnt-secondary focus:outline-none"
         >
           {themes.map((t) => (
             <option key={t} value={t}>
@@ -43,7 +43,7 @@ export function PreviewPanel({
         </select>
         <button
           onClick={() => setDark((d) => !d)}
-          className="rounded border border-gray-6 bg-gray-1 px-2.5 py-1 text-xs text-gray-11 hover:bg-gray-3"
+          className="rounded border border-brd-subtle bg-gray-1 px-2.5 py-1 text-xs text-cnt-secondary hover:bg-layer-01"
         >
           {dark ? "Dark" : "Light"}
         </button>

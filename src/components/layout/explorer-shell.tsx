@@ -28,6 +28,7 @@ const nav: NavSection[] = [
     items: [
       { label: "Button", to: "/components/button" },
       { label: "Input", to: "/components/input" },
+      { label: "Radio Group", to: "/components/radio-group" },
       { label: "Select" },
       { label: "Badge" },
       { label: "Card", to: "/components/card" },

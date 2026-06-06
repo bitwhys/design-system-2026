@@ -11,9 +11,9 @@ const RadioCardGroup = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => {
   return (
     <RadioGroupPrimitives.Root
+      data-slot="radio-card-group"
       ref={forwardedRef}
       className={cx("grid gap-2", className)}
-      tremor-id="tremor-raw"
       {...props}
     />
   )
@@ -27,19 +27,19 @@ const RadioCardItem = React.forwardRef<
 >(({ className, children, ...props }, forwardedRef) => {
   return (
     <RadioGroupPrimitives.Item
+      data-slot="radio-card-item"
       ref={forwardedRef}
       className={cx(
         // base
         "group relative w-full rounded-md border p-4 text-left shadow-xs transition focus:outline-hidden",
         // background color
-        "bg-white dark:bg-gray-950",
+        "bg-surface dark:bg-layer-01",
         // border color
-        "border-gray-300 dark:border-gray-800",
-        "data-[state=checked]:border-blue-500",
-        "dark:data-[state=checked]:border-blue-500",
+        "border-brd-strong",
+        "data-[state=checked]:border-primary-9",
         // disabled
-        "data-disabled:border-gray-100 dark:data-disabled:border-gray-800",
-        "data-disabled:bg-gray-50 data-disabled:shadow-none dark:data-disabled:bg-gray-900",
+        "data-disabled:border-brd-subtle",
+        "data-disabled:bg-layer-01 data-disabled:shadow-none dark:data-disabled:bg-surface",
         focusInput,
         className,
       )}
@@ -62,20 +62,22 @@ const RadioCardIndicator = React.forwardRef<
         // base
         "relative flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border shadow-xs outline-hidden",
         // border color
-        "border-gray-300 dark:border-gray-800",
+        "border-brd-strong",
         // background color
-        "bg-white dark:bg-gray-950",
+        "bg-white-a12 dark:bg-gray-2",
         // checked
-        "group-data-[state=checked]:border-0 group-data-[state=checked]:border-transparent group-data-[state=checked]:bg-blue-500",
+        "group-data-[state=checked]:border-0 group-data-[state=checked]:border-transparent group-data-[state=checked]:bg-primary-9",
         // disabled
-        "group-data-disabled:border-gray-300 group-data-disabled:bg-gray-100 group-data-disabled:text-gray-400",
-        "dark:group-data-disabled:border-gray-700 dark:group-data-disabled:bg-gray-800",
+        "group-data-disabled:border",
+        "group-data-disabled:border-brd-subtle group-data-disabled:bg-gray-2 group-data-disabled:text-cnt-disabled",
+        "dark:group-data-disabled:bg-surface dark:group-data-disabled:border-white-a2",
         // focus
         focusRing,
         className,
       )}
     >
       <RadioGroupPrimitives.Indicator
+        data-slot="radio-card-indicator"
         ref={forwardedRef}
         className={cx("flex items-center justify-center")}
         {...props}
@@ -85,7 +87,7 @@ const RadioCardIndicator = React.forwardRef<
             // base
             "size size-1.5 shrink-0 rounded-full",
             // indicator
-            "bg-white",
+            "bg-(--primary-contrast)",
             // disabled
             "group-data-disabled:bg-gray-400 dark:group-data-disabled:bg-gray-500",
           )}

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsIndexRouteImport } from './routes/colors/index'
+import { Route as ComponentsRadioGroupRouteImport } from './routes/components/radio-group'
 import { Route as ComponentsInputRouteImport } from './routes/components/input'
 import { Route as ComponentsCardRouteImport } from './routes/components/card'
 import { Route as ComponentsButtonRouteImport } from './routes/components/button'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const ColorsIndexRoute = ColorsIndexRouteImport.update({
   id: '/colors/',
   path: '/colors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsRadioGroupRoute = ComponentsRadioGroupRouteImport.update({
+  id: '/components/radio-group',
+  path: '/components/radio-group',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComponentsInputRoute = ComponentsInputRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
+  '/components/radio-group': typeof ComponentsRadioGroupRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
+  '/components/radio-group': typeof ComponentsRadioGroupRoute
   '/colors': typeof ColorsIndexRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/components/button': typeof ComponentsButtonRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
+  '/components/radio-group': typeof ComponentsRadioGroupRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/components/button'
     | '/components/card'
     | '/components/input'
+    | '/components/radio-group'
     | '/colors/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/components/button'
     | '/components/card'
     | '/components/input'
+    | '/components/radio-group'
     | '/colors'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/components/button'
     | '/components/card'
     | '/components/input'
+    | '/components/radio-group'
     | '/colors/'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   ComponentsButtonRoute: typeof ComponentsButtonRoute
   ComponentsCardRoute: typeof ComponentsCardRoute
   ComponentsInputRoute: typeof ComponentsInputRoute
+  ComponentsRadioGroupRoute: typeof ComponentsRadioGroupRoute
   ColorsIndexRoute: typeof ColorsIndexRoute
 }
 
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/colors'
       fullPath: '/colors/'
       preLoaderRoute: typeof ColorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/radio-group': {
+      id: '/components/radio-group'
+      path: '/components/radio-group'
+      fullPath: '/components/radio-group'
+      preLoaderRoute: typeof ComponentsRadioGroupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/components/input': {
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsButtonRoute: ComponentsButtonRoute,
   ComponentsCardRoute: ComponentsCardRoute,
   ComponentsInputRoute: ComponentsInputRoute,
+  ComponentsRadioGroupRoute: ComponentsRadioGroupRoute,
   ColorsIndexRoute: ColorsIndexRoute,
 }
 export const routeTree = rootRouteImport

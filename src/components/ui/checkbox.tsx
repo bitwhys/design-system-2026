@@ -9,6 +9,7 @@ const Checkbox = React.forwardRef<
 >(({ className, checked, ...props }, forwardedRef) => {
   return (
     <CheckboxPrimitives.Root
+      data-slot="checkbox"
       ref={forwardedRef}
       {...props}
       checked={checked}
@@ -16,9 +17,9 @@ const Checkbox = React.forwardRef<
         // base
         "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded-sm shadow-xs outline-hidden ring-1 ring-inset transition duration-100 enabled:cursor-pointer",
         // text color
-        "text-white dark:text-gray-50",
+        "text-(--primary-contrast)",
         // background color
-        "bg-white dark:bg-black-a9",
+        "bg-white-a12 dark:bg-black-a9",
         // ring color
         "ring-brd-strong",
         // disabled
@@ -32,9 +33,9 @@ const Checkbox = React.forwardRef<
         focusRing,
         className,
       )}
-      tremor-id="tremor-raw"
     >
       <CheckboxPrimitives.Indicator
+        data-slot="checkbox-indicator"
         asChild
         className="flex size-full items-center justify-center"
       >
