@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsIndexRouteImport } from './routes/colors/index'
+import { Route as ComponentsTableRouteImport } from './routes/components/table'
 import { Route as ComponentsRadioGroupRouteImport } from './routes/components/radio-group'
 import { Route as ComponentsInputRouteImport } from './routes/components/input'
 import { Route as ComponentsCardRouteImport } from './routes/components/card'
+import { Route as ComponentsCalloutRouteImport } from './routes/components/callout'
 import { Route as ComponentsButtonRouteImport } from './routes/components/button'
+import { Route as ComponentsBadgeRouteImport } from './routes/components/badge'
 import { Route as ColorsGrayRouteImport } from './routes/colors/gray'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const ColorsIndexRoute = ColorsIndexRouteImport.update({
   id: '/colors/',
   path: '/colors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsTableRoute = ComponentsTableRouteImport.update({
+  id: '/components/table',
+  path: '/components/table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComponentsRadioGroupRoute = ComponentsRadioGroupRouteImport.update({
@@ -42,9 +50,19 @@ const ComponentsCardRoute = ComponentsCardRouteImport.update({
   path: '/components/card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComponentsCalloutRoute = ComponentsCalloutRouteImport.update({
+  id: '/components/callout',
+  path: '/components/callout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
   id: '/components/button',
   path: '/components/button',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsBadgeRoute = ComponentsBadgeRouteImport.update({
+  id: '/components/badge',
+  path: '/components/badge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColorsGrayRoute = ColorsGrayRouteImport.update({
@@ -56,29 +74,38 @@ const ColorsGrayRoute = ColorsGrayRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/badge': typeof ComponentsBadgeRoute
   '/components/button': typeof ComponentsButtonRoute
+  '/components/callout': typeof ComponentsCalloutRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
   '/components/radio-group': typeof ComponentsRadioGroupRoute
+  '/components/table': typeof ComponentsTableRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/badge': typeof ComponentsBadgeRoute
   '/components/button': typeof ComponentsButtonRoute
+  '/components/callout': typeof ComponentsCalloutRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
   '/components/radio-group': typeof ComponentsRadioGroupRoute
+  '/components/table': typeof ComponentsTableRoute
   '/colors': typeof ColorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/colors/gray': typeof ColorsGrayRoute
+  '/components/badge': typeof ComponentsBadgeRoute
   '/components/button': typeof ComponentsButtonRoute
+  '/components/callout': typeof ComponentsCalloutRoute
   '/components/card': typeof ComponentsCardRoute
   '/components/input': typeof ComponentsInputRoute
   '/components/radio-group': typeof ComponentsRadioGroupRoute
+  '/components/table': typeof ComponentsTableRoute
   '/colors/': typeof ColorsIndexRoute
 }
 export interface FileRouteTypes {
@@ -86,38 +113,50 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/colors/gray'
+    | '/components/badge'
     | '/components/button'
+    | '/components/callout'
     | '/components/card'
     | '/components/input'
     | '/components/radio-group'
+    | '/components/table'
     | '/colors/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/colors/gray'
+    | '/components/badge'
     | '/components/button'
+    | '/components/callout'
     | '/components/card'
     | '/components/input'
     | '/components/radio-group'
+    | '/components/table'
     | '/colors'
   id:
     | '__root__'
     | '/'
     | '/colors/gray'
+    | '/components/badge'
     | '/components/button'
+    | '/components/callout'
     | '/components/card'
     | '/components/input'
     | '/components/radio-group'
+    | '/components/table'
     | '/colors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorsGrayRoute: typeof ColorsGrayRoute
+  ComponentsBadgeRoute: typeof ComponentsBadgeRoute
   ComponentsButtonRoute: typeof ComponentsButtonRoute
+  ComponentsCalloutRoute: typeof ComponentsCalloutRoute
   ComponentsCardRoute: typeof ComponentsCardRoute
   ComponentsInputRoute: typeof ComponentsInputRoute
   ComponentsRadioGroupRoute: typeof ComponentsRadioGroupRoute
+  ComponentsTableRoute: typeof ComponentsTableRoute
   ColorsIndexRoute: typeof ColorsIndexRoute
 }
 
@@ -135,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/colors'
       fullPath: '/colors/'
       preLoaderRoute: typeof ColorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/table': {
+      id: '/components/table'
+      path: '/components/table'
+      fullPath: '/components/table'
+      preLoaderRoute: typeof ComponentsTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/components/radio-group': {
@@ -158,11 +204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/components/callout': {
+      id: '/components/callout'
+      path: '/components/callout'
+      fullPath: '/components/callout'
+      preLoaderRoute: typeof ComponentsCalloutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/components/button': {
       id: '/components/button'
       path: '/components/button'
       fullPath: '/components/button'
       preLoaderRoute: typeof ComponentsButtonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/badge': {
+      id: '/components/badge'
+      path: '/components/badge'
+      fullPath: '/components/badge'
+      preLoaderRoute: typeof ComponentsBadgeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/colors/gray': {
@@ -178,10 +238,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorsGrayRoute: ColorsGrayRoute,
+  ComponentsBadgeRoute: ComponentsBadgeRoute,
   ComponentsButtonRoute: ComponentsButtonRoute,
+  ComponentsCalloutRoute: ComponentsCalloutRoute,
   ComponentsCardRoute: ComponentsCardRoute,
   ComponentsInputRoute: ComponentsInputRoute,
   ComponentsRadioGroupRoute: ComponentsRadioGroupRoute,
+  ComponentsTableRoute: ComponentsTableRoute,
   ColorsIndexRoute: ColorsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -216,6 +216,10 @@
   --color-primary-a10: var(--primary-a10);
   --color-primary-a11: var(--primary-a11);
   --color-primary-a12: var(--primary-a12);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-primary-surface: var(--primary-surface);
+  --color-primary-indicator: var(--primary-indicator);
+  --color-primary-track: var(--primary-track);
 
   /* Accent scale */
   --color-accent-1: var(--accent-1);
@@ -242,6 +246,10 @@
   --color-accent-a10: var(--accent-a10);
   --color-accent-a11: var(--accent-a11);
   --color-accent-a12: var(--accent-a12);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-indicator: var(--accent-indicator);
+  --color-accent-track: var(--accent-track);
 
   /* Supporting scale */
   --color-supporting-1: var(--supporting-1);
@@ -268,4 +276,8 @@
   --color-supporting-a10: var(--supporting-a10);
   --color-supporting-a11: var(--supporting-a11);
   --color-supporting-a12: var(--supporting-a12);
+  --color-supporting-contrast: var(--supporting-contrast);
+  --color-supporting-surface: var(--supporting-surface);
+  --color-supporting-indicator: var(--supporting-indicator);
+  --color-supporting-track: var(--supporting-track);
 }
